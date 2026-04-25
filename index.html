@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temu 发布链接合规资料库</title>
+  <style>
+    :root {
+      --ink: #17201b;
+      --muted: #66726b;
+      --line: #d8ded8;
+      --paper: #fbfaf5;
+      --panel: #ffffff;
+      --good: #1f7a4d;
+      --bad: #b3392f;
+      --wait: #8a6500;
+      --risk: #9b3a1d;
+      --accent: #126d6a;
+      --accent-soft: #dff1ef;
+      --shadow: 0 18px 45px rgba(25, 39, 32, .09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(223, 241, 239, .7), transparent 360px),
+        repeating-linear-gradient(90deg, rgba(18, 109, 106, .045) 0 1px, transparent 1px 80px),
+        var(--paper);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 40px 24px 22px;
+      border-bottom: 1px solid rgba(23, 32, 27, .1);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      max-width: 780px;
+    }
+
+    .lead {
+      max-width: 780px;
+      color: #38443d;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px 0 0;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid rgba(23, 32, 27, .11);
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 26px 0 48px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .search {
+      min-width: min(340px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 10px 12px;
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    section {
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(23, 32, 27, .1);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .72);
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .rule-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .rule {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rule:last-child {
+      border-bottom: 0;
+    }
+
+    .rule-top {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .rule h3 {
+      font-size: 17px;
+      margin: 0 0 7px;
+    }
+
+    .rule p {
+      margin: 0;
+      color: #3b463f;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      background: #eef2ee;
+      color: #526057;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .do .badge {
+      color: var(--good);
+      background: #e5f4eb;
+    }
+
+    .dont .badge {
+      color: var(--bad);
+      background: #fae8e6;
+    }
+
+    .check .badge {
+      color: var(--wait);
+      background: #fff3cc;
+    }
+
+    .risk .badge {
+      color: var(--risk);
+      background: #ffe8df;
+    }
+
+    .source {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 26px 18px;
+      color: var(--muted);
+    }
+
+    .note {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .note:last-child {
+      border-bottom: 0;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .note p {
+      margin: 0;
+      color: #3b463f;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 0 34px;
+    }
+
+    @media (max-width: 860px) {
+      .summary,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        align-items: stretch;
+      }
+
+      .search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topline">
+        <span>Temu 发布链接合规资料库</span>
+        <span id="updated">等待资料导入</span>
+      </div>
+      <h1>发布前先看这张清单</h1>
+      <p class="lead">把平台规则、违规截图、申诉反馈和实际案例整理成可执行的“应该做 / 不能做 / 待确认 / 风险处罚”。后续资料会持续更新到这里。</p>
+      <div class="summary" id="summary"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="search" type="search" placeholder="搜索关键词、类目、违规点">
+    </div>
+
+    <div class="grid">
+      <section>
+        <div class="section-head">
+          <h2 id="sectionTitle">全部规则</h2>
+          <span class="count" id="resultCount">0 条</span>
+        </div>
+        <div class="rule-list" id="ruleList"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>维护记录</h2>
+          <span class="count">更新日志</span>
+        </div>
+        <div id="notes"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">建议每次发布链接前按“不能做”和“待确认”先扫一遍；如果规则来源互相冲突，先按更严格版本执行。</footer>
+
+  <script src="./rules.js"></script>
+  <script>
+    const labels = {
+      all: "全部",
+      do: "应该做",
+      dont: "不能做",
+      check: "待确认",
+      risk: "风险处罚"
+    };
+
+    const state = {
+      active: "all",
+      query: "",
+      data: { rules: [], notes: [], updatedAt: "" }
+    };
+
+    function loadData() {
+      state.data = window.TEMU_RULE_DATA || {
+        updatedAt: "",
+        rules: [],
+        notes: [{ title: "数据未载入", body: "没有找到 rules.js 数据文件。把它和 index.html 放在同一个文件夹即可。" }]
+      };
+      render();
+    }
+
+    function render() {
+      document.getElementById("updated").textContent = state.data.updatedAt
+        ? "最后更新：" + state.data.updatedAt
+        : "等待资料导入";
+
+      renderSummary();
+      renderTabs();
+      renderRules();
+      renderNotes();
+    }
+
+    function renderSummary() {
+      const summary = ["do", "dont", "check", "risk"].map(type => {
+        const count = state.data.rules.filter(rule => rule.type === type).length;
+        return `<div class="metric"><strong>${count}</strong><span>${labels[type]}</span></div>`;
+      }).join("");
+      document.getElementById("summary").innerHTML = summary;
+    }
+
+    function renderTabs() {
+      document.getElementById("tabs").innerHTML = ["all", "do", "dont", "check", "risk"].map(type => {
+        const active = state.active === type ? " active" : "";
+        return `<button class="tab${active}" data-type="${type}">${labels[type]}</button>`;
+      }).join("");
+
+      document.querySelectorAll(".tab").forEach(button => {
+        button.addEventListener("click", () => {
+          state.active = button.dataset.type;
+          render();
+        });
+      });
+    }
+
+    function renderRules() {
+      const query = state.query.trim().toLowerCase();
+      const filtered = state.data.rules.filter(rule => {
+        const matchesType = state.active === "all" || rule.type === state.active;
+        const text = [rule.title, rule.body, rule.source, ...(rule.tags || [])].join(" ").toLowerCase();
+        return matchesType && (!query || text.includes(query));
+      });
+
+      document.getElementById("sectionTitle").textContent = labels[state.active] + "规则";
+      document.getElementById("resultCount").textContent = filtered.length + " 条";
+
+      document.getElementById("ruleList").innerHTML = filtered.length
+        ? filtered.map(rule => `
+          <article class="rule ${rule.type}">
+            <div class="rule-top">
+              <div>
+                <h3>${escapeHtml(rule.title)}</h3>
+                <p>${escapeHtml(rule.body)}</p>
+              </div>
+              <span class="badge">${labels[rule.type]}</span>
+            </div>
+            <div class="tags">${(rule.tags || []).map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>
+            ${rule.source ? `<div class="source">来源：${escapeHtml(rule.source)}</div>` : ""}
+          </article>
+        `).join("")
+        : `<div class="empty">还没有符合条件的规则。你把资料发来后，我会开始填充这里。</div>`;
+    }
+
+    function renderNotes() {
+      document.getElementById("notes").innerHTML = state.data.notes.length
+        ? state.data.notes.map(note => `
+          <div class="note">
+            <strong>${escapeHtml(note.title)}</strong>
+            <p>${escapeHtml(note.body)}</p>
+          </div>
+        `).join("")
+        : `<div class="empty">暂无维护记录。</div>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    document.getElementById("search").addEventListener("input", event => {
+      state.query = event.target.value;
+      renderRules();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
